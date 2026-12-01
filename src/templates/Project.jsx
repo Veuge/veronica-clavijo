@@ -53,6 +53,10 @@ const Project = ({ data, children }) => {
           className={postStyles.post}
           ref={postRef}
         >
+          <div className={styles.header}>
+            <h1>{title}</h1>
+            <span className={styles.date}>{date}</span>
+          </div>
           {coverImage && (
             <GatsbyImage
               image={coverImage}
@@ -60,10 +64,6 @@ const Project = ({ data, children }) => {
               className={styles.cover}
             />
           )}
-          <div className={styles.header}>
-            <h1>{title}</h1>
-            <span className={styles.date}>{date}</span>
-          </div>
 
           <h2>{t("project_details")}</h2>
           <DetailsList
