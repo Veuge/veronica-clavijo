@@ -1,0 +1,32 @@
+---
+title: "Berlin Clock"
+date: "2021-05-19"
+description: "A digital version of the 'Mengenlehreuhr', the Berlin clock that tells time using set theory"
+stack: ["HTML", "JavaScript"]
+live: "https://berlin-clock.netlify.app/"
+cover: "./image.png"
+---
+
+# Berlin Clock (Mengenlehreuhr)
+
+Between German lessons (and my ongoing battle with _der, die, das_) I keep stumbling upon all sorts of fun facts about Germany. One of my favorites is the Berlin Clock, or as the locals call it, the [Mengenlehreuhr](https://en.wikipedia.org/wiki/Mengenlehreuhr), which roughly translates to "set theory clock". It's a clock that makes you do math to know what time it is. Very German in my opinion
+
+## A bit of history
+
+The clock was designed by inventor Dieter Binninger and installed in 1975 on Kurfürstendamm, one of Berlin's best-known boulevards. In 1995 it was moved to Budapester Straße, right in front of the Europa-Center and just a short walk from the Kaiser Wilhelm Memorial Church and the zoo, so if you're ever in the area, now you know where to look! It's said to be the first public clock in the world to tell time this way, and today it's a true Berlin icon.
+
+## How do you read it?
+
+It uses 24 lights to show the time, arranged like this:
+
+- **The round light on top**: blinks every second, on for even seconds and off for odd ones. It's basically the clock's heartbeat.
+- **First row** (4 red lights): each light is worth 5 hours.
+- **Second row** (4 red lights): each light is worth 1 hour.
+- **Third row** (11 lights): each light is worth 5 minutes. Lights 3, 6 and 9 are red to mark the quarter hours (15, 30 and 45 minutes), so you can get your bearings at a glance.
+- **Fourth row** (4 yellow lights): each light is worth 1 minute.
+
+To tell the time, just add up the values of the lights that are on, in 24-hour format. For example, if 2 lights are on in the first row, 3 in the second, 7 in the third and 2 in the fourth, it's 13:37 (2×5 + 3 hours and 7×5 + 2 minutes). Easy! Well... with a little practice. 😄
+
+## Why did I build it?
+
+I found it so curious that I to create my own web version. Besides showing the current time, the page lets you play around with the clock so you can get the hang of how it works.

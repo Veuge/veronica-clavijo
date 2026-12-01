@@ -1,0 +1,32 @@
+---
+title: "Reloj de Berlín"
+date: "2021-05-19"
+description: "Una versión digital del 'Mengenlehreuhr', el reloj de Berlín que da la hora usando teoría de conjuntos"
+stack: ["HTML", "JavaScript"]
+live: "https://berlin-clock.netlify.app/"
+cover: "./image.png"
+---
+
+# Reloj de Berlín (Mengenlehreuhr)
+
+Entre clase y clase de alemán (y entre pelea y pelea con los artículos _der, die, das_) voy descubriendo curiosidades sobre Alemania. Una de mis favoritas es el Reloj de Berlín, o como le dicen allá, el [Mengenlehreuhr](https://en.wikipedia.org/wiki/Mengenlehreuhr), que literalmente significa algo así como "reloj de teoría de conjuntos". Es un reloj que te hace sumar para saber qué hora es. Muy alemán en mi opinion.
+
+## Un poco de historia
+
+El reloj fue diseñado por el inventor Dieter Binninger y se instaló en 1975 en Kurfürstendamm, una de las avenidas más conocidas de Berlín. En 1995 lo trasladaron a la Budapester Straße, justo frente al Europa-Center y cerca de la Iglesia Memorial Kaiser Wilhelm y del zoológico. Dicen que fue el primer reloj público del mundo en dar la hora con este sistema, y hoy es un ícono de la ciudad.
+
+## ¿Cómo se lee?
+
+Usa 24 luces para mostrar la hora, organizadas así:
+
+- **La luz redonda de arriba**: parpadea cada segundo, encendida en los segundos pares y apagada en los impares. Es básicamente el "latido" del reloj.
+- **Primera fila** (4 luces rojas): cada luz vale 5 horas.
+- **Segunda fila** (4 luces rojas): cada luz vale 1 hora.
+- **Tercera fila** (11 luces): cada luz vale 5 minutos. Las luces 3, 6 y 9 son rojas para marcar los cuartos de hora (15, 30 y 45 minutos), así es más fácil entender a primera vista.
+- **Cuarta fila** (4 luces amarillas): cada luz vale 1 minuto.
+
+Para saber la hora se tiene que sumar el valor de las luces encendidas, en formato de 24 horas. Por ejemplo, si están encendidas 2 luces de la primera fila, 3 de la segunda, 7 de la tercera y 2 de la cuarta, son las 13:37 (2×5 + 3 horas y 7×5 + 2 minutos). ¡Fácil! Con un poco de práctica.
+
+## ¿Por qué lo hice?
+
+Me pareció curioso que no quise hacer mi propia versión web. Además de mostrar la hora actual, la página deja jugar un poco con el reloj para que se entienda cómo funciona.
