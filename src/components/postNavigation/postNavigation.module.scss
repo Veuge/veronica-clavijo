@@ -1,0 +1,33 @@
+// Uses the section's --accent (set by the post/project container).
+// Rendered inside the post/project body: `nav.navigation a.link` outranks its generic `a` rule.
+nav.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-block: 3rem 1rem;
+  padding-block-start: 1.5rem;
+  border-top: 1px solid var(--otherGray);
+
+  a.link {
+    color: var(--white);
+    font-weight: normal;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3em;
+    transition: color 0.15s ease;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--accent);
+      text-decoration-thickness: 3px;
+    }
+  }
+}
+
+.separator {
+  color: var(--accent);
+  font-size: 0.7em;
+}
