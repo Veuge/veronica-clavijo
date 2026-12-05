@@ -36,5 +36,11 @@
   "project_details": "Detalles",
   "project_stack": "Stack",
   "project_repo": "Repositorio",
-  "project_live": "En vivo"
+  "project_live": "En vivo",
+  "home": "Inicio",
+  "entry_navigation": "Más entradas",
+  "newer_post": "Nota siguiente",
+  "older_post": "Nota anterior",
+  "newer_project": "Proyecto siguiente",
+  "older_project": "Proyecto anterior"
 }

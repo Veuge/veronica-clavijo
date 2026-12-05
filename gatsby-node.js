@@ -65,6 +65,9 @@ exports.createPages = async ({ graphql, actions }) => {
               slug
               collection
             }
+            frontmatter {
+              date
+            }
             internal {
               contentFilePath
             }
@@ -76,33 +79,56 @@ exports.createPages = async ({ graphql, actions }) => {
 
   if (result.errors) throw result.errors;
 
-  result.data.allMdx.edges.forEach(({ node }) => {
-    const collection = COLLECTIONS[node.fields.collection];
-    if (!collection) return;
+  const pages = result.data.allMdx.edges
+    .filter(({ node }) => COLLECTIONS[node.fields.collection])
+    .map(({ node }) => {
+      const collection = COLLECTIONS[node.fields.collection];
+      const isSpanish = node.internal.contentFilePath.endsWith(".es.mdx");
+      const language = isSpanish ? "es" : "en";
+      const slug = node.fields.slug.replace(/\.es\/$/, "/");
+      const originalPath = `${collection.basePath}${slug}`;
+      const pagePath = language === DEFAULT_LANGUAGE ? originalPath : `/${language}${originalPath}`;
 
-    const isSpanish = node.internal.contentFilePath.endsWith(".es.mdx");
-    const language = isSpanish ? "es" : "en";
-    const slug = node.fields.slug.replace(/\.es\/$/, "/");
-    const originalPath = `${collection.basePath}${slug}`;
-    const pagePath = language === DEFAULT_LANGUAGE ? originalPath : `/${language}${originalPath}`;
+      return { node, collection, language, slug, originalPath, pagePath };
+    });
 
-    createPage({
-      path: pagePath,
-      component: `${collection.template}?__contentFilePath=${node.internal.contentFilePath}`,
-      context: {
-        id: node.id,
-        slug,
-        language,
-        i18n: {
-          language,
-          languages: LANGUAGES,
-          defaultLanguage: DEFAULT_LANGUAGE,
-          generateDefaultLanguagePage: false,
-          routed: language !== DEFAULT_LANGUAGE,
-          originalPath,
-          path: pagePath,
-        },
-      },
+  // Newest first within each collection + language, so neighbours are the newer/older entries.
+  const groups = {};
+  pages.forEach((page) => {
+    const key = `${page.node.fields.collection}:${page.language}`;
+    (groups[key] = groups[key] || []).push(page);
+  });
+  Object.values(groups).forEach((group) => {
+    group.sort((a, b) => new Date(b.node.frontmatter.date) - new Date(a.node.frontmatter.date));
+    group.forEach((page, index) => {
+      // Language-agnostic paths: the i18n <Link> adds the language prefix.
+      page.newerPath = group[index - 1]?.originalPath ?? null;
+      page.olderPath = group[index + 1]?.originalPath ?? null;
     });
   });
+
+  pages.forEach(
+    ({ node, collection, language, slug, originalPath, pagePath, newerPath, olderPath }) => {
+      createPage({
+        path: pagePath,
+        component: `${collection.template}?__contentFilePath=${node.internal.contentFilePath}`,
+        context: {
+          id: node.id,
+          slug,
+          language,
+          newerPath,
+          olderPath,
+          i18n: {
+            language,
+            languages: LANGUAGES,
+            defaultLanguage: DEFAULT_LANGUAGE,
+            generateDefaultLanguagePage: false,
+            routed: language !== DEFAULT_LANGUAGE,
+            originalPath,
+            path: pagePath,
+          },
+        },
+      });
+    }
+  );
 };

@@ -10,6 +10,7 @@ import CodeBlock from "../components/Code";
 import PostLink from "../components/PostLink";
 import DetailsList from "../components/detailsList/DetailsList";
 import ImageLightbox from "../components/imageLightbox/ImageLightbox";
+import PostNavigation from "../components/postNavigation/PostNavigation";
 import { PROJECTS } from "../helpers";
 import * as postStyles from "../styles/blogpost.module.scss";
 import * as styles from "../styles/project.module.scss";
@@ -32,7 +33,7 @@ const ExternalLink = ({ href }) => (
   </a>
 );
 
-const Project = ({ data, children }) => {
+const Project = ({ data, children, pageContext }) => {
   const { t } = useTranslation();
   const {
     mdx: { frontmatter },
@@ -76,6 +77,16 @@ const Project = ({ data, children }) => {
           />
 
           <MDXProvider components={components}>{children}</MDXProvider>
+          <PostNavigation
+            newerTo={pageContext.newerPath}
+            olderTo={pageContext.olderPath}
+            labels={{
+              navigation: t("entry_navigation"),
+              newer: t("newer_project"),
+              home: t("home"),
+              older: t("older_project"),
+            }}
+          />
         </div>
         <ImageLightbox containerRef={postRef} />
       </article>

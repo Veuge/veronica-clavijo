@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import { graphql } from "gatsby";
 import { MDXProvider } from "@mdx-js/react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useTranslation } from "gatsby-plugin-react-i18next";
 import { faEllipsisV } from "@fortawesome/free-solid-svg-icons";
 
 import Layout from "../components/layout/Layout";
@@ -11,6 +12,7 @@ import CodeBlock from "../components/Code";
 import PostLink from "../components/PostLink";
 import TableOfContents from "../components/tableOfContents/TableOfContents";
 import ImageLightbox from "../components/imageLightbox/ImageLightbox";
+import PostNavigation from "../components/postNavigation/PostNavigation";
 import { POSTS } from "../helpers";
 import * as styles from "../styles/blogpost.module.scss";
 
@@ -19,7 +21,8 @@ const components = {
   a: PostLink,
 };
 
-const BlogPost = ({ data, children }) => {
+const BlogPost = ({ data, children, pageContext }) => {
+  const { t } = useTranslation();
   const {
     mdx: { frontmatter, tableOfContents },
   } = data;
@@ -54,6 +57,16 @@ const BlogPost = ({ data, children }) => {
           </div>
           <TableOfContents toc={tableOfContents} />
           <MDXProvider components={components}>{children}</MDXProvider>
+          <PostNavigation
+            newerTo={pageContext.newerPath}
+            olderTo={pageContext.olderPath}
+            labels={{
+              navigation: t("entry_navigation"),
+              newer: t("newer_post"),
+              home: t("home"),
+              older: t("older_post"),
+            }}
+          />
         </div>
         <ImageLightbox containerRef={postRef} />
       </article>
